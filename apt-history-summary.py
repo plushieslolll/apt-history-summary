@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Summarize Debian and Ubuntu package changes from APT history logs"""
+import sys
+import re
+date = 'unknown'
+for row in sys.stdin:
+    key, _, text = row.partition(':')
+    if key == 'Start-Date':
+        date = text.strip()
+    if key in {'Install','Upgrade','Remove','Purge','Downgrade'}:
+        packages = re.findall(r'(?:^|, )([a-z0-9+.-]+)(?::[\w-]+)? \(',text.strip())
+        print(date,key,len(packages),*packages)
