@@ -2,6 +2,14 @@
 """Summarize Debian and Ubuntu package changes from APT history logs"""
 import sys
 import re
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 apt-history-summary.py < history.log")
+    print(__doc__)
+    print('Read /var/log/apt/history.log on stdin. Lists recorded actions, including any in incomplete transactions.')
+    print('Example: python3 apt-history-summary.py < example.txt')
+    sys.exit(0)
+
 date = 'unknown'
 for row in sys.stdin:
     key, _, text = row.partition(':')
