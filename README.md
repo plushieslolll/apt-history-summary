@@ -18,6 +18,20 @@ python3 apt-history-summary.py < example.txt
 
 Replace example.txt with your own input or pipe text to the script.
 
+## JSON Lines
+
+Write package actions and package lists as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 apt-history-summary.py --jsonl < example.txt
+```
+
+First output record
+
+```json
+{"date": "2026-01-01  12:00:00", "action": "Upgrade", "packages": ["foo", "bar"]}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.

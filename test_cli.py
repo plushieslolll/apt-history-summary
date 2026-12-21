@@ -1,3 +1,4 @@
+import json
 import pathlib
 import subprocess
 import sys
@@ -30,6 +31,17 @@ class Cases(unittest.TestCase):
     def test_input_boundaries(self):
         self.check([], 'Start-Date: Monday\nInstall: abc (1)\nEnd-Date: Monday\nRemove: def (2)', 'Monday Install 1 abc\nunknown Remove 1 def')
         self.check([], 'Start-Date:\nUpgrade: xyz (1, 2)', 'unknown Upgrade 1 xyz')
+
+    def test_json_lines(self):
+        args = ['--jsonl']
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *args], input='Start-Date: Monday\nRemove: bar (1), foo:amd64 (2)',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        expected = [{'date': 'Monday', 'action': 'Remove', 'packages': ['bar', 'foo']}]
+        self.assertEqual(rows, expected)
 
     def test_examples(self):
         self.check([], 'Remove: abc:amd64 (1)', 'unknown Remove 1 abc')
