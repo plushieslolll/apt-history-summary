@@ -13,8 +13,10 @@ if sys.argv[1:] in (["-h"], ["--help"]):
 date = 'unknown'
 for row in sys.stdin:
     key, _, text = row.partition(':')
+    if key == 'End-Date':
+        date = 'unknown'
     if key == 'Start-Date':
-        date = text.strip()
+        date = text.strip() or 'unknown'
     if key in {'Install','Upgrade','Remove','Purge','Downgrade'}:
         packages = re.findall(r'(?:^|, )([a-z0-9+.-]+)(?::[\w-]+)? \(',text.strip())
         print(date,key,len(packages),*packages)

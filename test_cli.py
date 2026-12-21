@@ -27,6 +27,10 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        self.check([], 'Start-Date: Monday\nInstall: abc (1)\nEnd-Date: Monday\nRemove: def (2)', 'Monday Install 1 abc\nunknown Remove 1 def')
+        self.check([], 'Start-Date:\nUpgrade: xyz (1, 2)', 'unknown Upgrade 1 xyz')
+
     def test_examples(self):
         self.check([], 'Remove: abc:amd64 (1)', 'unknown Remove 1 abc')
         self.check([], 'Commandline: apt update', '')
